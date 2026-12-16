@@ -1,0 +1,3 @@
+# Exclude generated Rails error pages from language statistics
+public/4*.html linguist-generated=true
+public/5*.html linguist-generated=true
