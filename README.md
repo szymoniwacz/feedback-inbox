@@ -1,8 +1,8 @@
 # Feedback Inbox
 
-A small product feedback app used to demonstrate how I work with AI coding agents: define the product, provide durable context, let an agent break a goal into tasks, and inspect the resulting code, tests and review evidence.
+A small Rails feedback inbox and end-to-end case study in controlled AI-assisted software delivery. The application has no LLM calls; it is deliberately simple, and the main engineering evidence is the journey from product requirements to decomposed tasks, validated pull requests and controlled merges.
 
-**Status:** Feedback Inbox runs locally on Ruby 3.2.3, Rails 8.1.4, and SQLite. Users can submit feedback, browse the inbox, assign categories (`bug`, `feature request`, `other`), and filter the list (FR-001–FR-007 on `main`). Sample data and documentation for a reproducible demo are delivered in [goal #26](https://github.com/szymoniwacz/feedback-inbox/issues/26).
+**Status:** Feedback Inbox runs locally on Ruby 3.2.3, Rails 8.1.4, and SQLite. Users can submit feedback, browse the inbox, assign categories (`bug`, `feature request`, `other`), and filter the list (FR-001–FR-008 on `main`, including persistence, tests and reproducible demo data). Sample data and documentation were delivered in [goal #26](https://github.com/szymoniwacz/feedback-inbox/issues/26).
 
 ## What the app does
 
@@ -10,9 +10,23 @@ Users submit feedback, browse an inbox (newest first), change categories, and fi
 
 This is an independent engineering demo using synthetic data only.
 
+Run the app locally: [application setup](#application-setup). No private template access or AI provider credentials are needed to run it. [CI evidence](https://github.com/szymoniwacz/feedback-inbox/actions/runs/49898321072).
+
 ## Why I am building this
 
-I want to show how I turn a short product goal into reviewable software using AI. Requirements, context, scope, validation and review need to be explicit as well as the code.
+The completed product execution shows how a short product goal becomes reviewable software. Requirements, context, scope, validation and review are explicit alongside the code.
+
+```mermaid
+flowchart TD
+    A["Owner: product goal and acceptance criteria"] --> B["Project Executor: decompose and delegate"]
+    B --> C["Goal Executor: implement scoped change"]
+    C --> D["Tests and review"]
+    D --> E{"Eligible for authorized auto-merge?"}
+    E -->|Yes| F["Controlled squash merge"]
+    E -->|No| G["Human review and merge decision"]
+```
+
+The flow is a description of the documented engineering process, not a claim that every change is automatically merged.
 
 The walkthrough should take about three minutes. Its evidence is the actual [project issue #2](https://github.com/szymoniwacz/feedback-inbox/issues/2), delegated goals, pull requests, and CI results listed below.
 
@@ -31,7 +45,7 @@ The walkthrough should take about three minutes. Its evidence is the actual [pro
 | FR-007 Tests | [#24](https://github.com/szymoniwacz/feedback-inbox/issues/24) | [#25](https://github.com/szymoniwacz/feedback-inbox/pull/25) |
 | FR-008 Demo & docs | [#26](https://github.com/szymoniwacz/feedback-inbox/issues/26) | [#27](https://github.com/szymoniwacz/feedback-inbox/pull/27) |
 
-Independent [security checklist goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3) uses default `/execute-goal` and does not inherit project auto-merge.
+All nine pull requests in the table were merged; [project #2](https://github.com/szymoniwacz/feedback-inbox/issues/2) is closed. Independent [security checklist goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3) uses default `/execute-goal` and does not inherit project auto-merge. Its [PR #6](https://github.com/szymoniwacz/feedback-inbox/pull/6) remains open at the time of this documentation update; the manual merge example is not completed.
 
 ## What I prepared
 
@@ -78,7 +92,7 @@ Optional style check: `bin/rubocop` (not required in CI).
 | Run | Mode | What it demonstrates |
 |---|---|---|
 | Build the application from [project #2](https://github.com/szymoniwacz/feedback-inbox/issues/2) | `self-correcting-review auto-merge` | Task decomposition, implementation, review, correction and eligible automatic squash merges |
-| Independent security checklist [goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3) | Default `/execute-goal` | A review-ready PR followed by human review and manual merge |
+| Independent security checklist [goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3), [PR #6](https://github.com/szymoniwacz/feedback-inbox/pull/6) | Default `/execute-goal` | Open: human review and manual merge are the intended stopping boundary |
 
 Project Executor selects and delegates goals. Goal Executor performs eligible merges after validation and self-correcting review. High-risk or otherwise ineligible changes still require human review.
 
@@ -121,7 +135,7 @@ bash tests/test-adapter.sh
 ./scripts/check-workflow-leak.sh
 ```
 
-CI on pull requests runs the adapter contract job and `bin/rails test` when the application is present.
+CI on pull requests runs the adapter contract job and `bin/rails db:test:prepare test`. See the [workflow](.github/workflows/ci.yml).
 
 Public readers can inspect project documentation and implementation evidence without private workflow access. Running the application must not require that access.
 
