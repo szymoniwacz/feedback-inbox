@@ -45,11 +45,11 @@ bash tests/test-adapter.sh
 | Run | Owner comment after readiness | Expected stopping point |
 |---|---|---|
 | Project Execution | `/execute-project self-correcting-review auto-merge` | Eligible goals are reviewed, validated and squash-merged; ineligible goals escalate |
-| Independent security checklist goal #3 | `/execute-goal` | Review-ready PR; Szymon reviews and merges |
+| Independent security checklist goal #3 | `/execute-goal` | Review-ready PR; owner reviews and merges if accepted |
 
 Project Executor delegates; Goal Executor performs eligible merges. This does not require enabling GitHub's delayed auto-merge queue.
 
-The human-review example is [goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3): a short security checklist in `docs/security-review.md`. Project [#2](https://github.com/szymoniwacz/feedback-inbox/issues/2) must not modify that file. Each run uses an isolated workspace and branch.
+The human-review example is [goal #3](https://github.com/szymoniwacz/feedback-inbox/issues/3): a short security checklist proposed in [PR #6](https://github.com/szymoniwacz/feedback-inbox/pull/6), which is still open at the time of this documentation update. The project delivery is completed; do not present this separate review or merge as completed. Project [#2](https://github.com/szymoniwacz/feedback-inbox/issues/2) must not modify that file. Each run uses an isolated workspace and branch.
 
 Review the checklist for relevance, correct links, accurate private-workflow boundaries and honest status labels. Do not insert deliberate defects to manufacture review feedback.
 
